@@ -1,0 +1,26 @@
+{
+  "name": "大宝的蛋仔超燃竞技场 · 全方面宝典",
+  "short_name": "超燃竞技场宝典",
+  "description": "大宝专属《蛋仔派对·超燃竞技场》全角色技能连招、实时选卡推荐器、全卡牌图鉴与局内上分节奏指南（纯离线秒开）",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#fffbf2",
+  "theme_color": "#fffbf2",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

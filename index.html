@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0e0a10">
+  <meta name="description" content="大宝专属《蛋仔派对·超燃竞技场》柔光画册、实战木桩测伤模拟器与上分课堂：20位官方透明3D英雄、74件实机装备、169张功能卡实时属性与方案对比。">
+  <title>大宝的超燃蛋仔画册 · 配装测伤与上分学院</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="css/styles.css?v=8.0">
+</head>
+<body>
+  <!-- 星尘微光画布与柔雾玫瑰金光晕（塔罗站同款高级氛围） -->
+  <canvas id="stardust-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow ambient-glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-2" aria-hidden="true"></div>
+
+  <!-- 顶部轻盈导航栏 -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand" id="brand-home" role="button" tabindex="0">
+        <svg class="brand-emblem" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="rg-emblem" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fae3d9"/>
+              <stop offset="50%" stop-color="#dfa090"/>
+              <stop offset="100%" stop-color="#b8776a"/>
+            </linearGradient>
+          </defs>
+          <circle cx="24" cy="24" r="21" stroke="url(#rg-emblem)" stroke-width="1.3" stroke-opacity="0.72"/>
+          <circle cx="24" cy="24" r="16" stroke="url(#rg-emblem)" stroke-width="0.8" stroke-dasharray="2 3" stroke-opacity="0.55"/>
+          <path d="M24 10L26.6 21.4L38 24L26.6 26.6L24 38L21.4 26.6L10 24L21.4 21.4L24 10Z" fill="url(#rg-emblem)"/>
+        </svg>
+        <div class="brand-text">
+          <div class="brand-title">大宝的超燃蛋仔画册</div>
+          <div class="brand-sub">EGGY ARENA · BUILD, DPS &amp; ACADEMY</div>
+        </div>
+      </div>
+
+      <nav class="chapter-nav" role="tablist" aria-label="画册章节">
+        <button class="chapter-btn active" data-tab="heroes" role="tab" aria-selected="true">英雄与配装</button>
+        <button class="chapter-btn" data-tab="equip" role="tab" aria-selected="false">装备工坊 <span class="nav-num">74</span></button>
+        <button class="chapter-btn" data-tab="cards" role="tab" aria-selected="false">功能卡与超燃技</button>
+        <button class="chapter-btn" data-tab="guide" role="tab" aria-selected="false">上分与百科</button>
+      </nav>
+
+      <div class="header-tools">
+        <label class="search-pill" aria-label="全局搜索">
+          <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+          </svg>
+          <input id="global-search" type="search" placeholder="搜英雄、装备、数值或特殊卡..." autocomplete="off">
+          <button id="btn-clear-search" class="clear-btn hidden" type="button" aria-label="清空搜索">×</button>
+        </label>
+        <button id="btn-theme-toggle" class="theme-btn" type="button" title="切换柔和浅色 / 丝绒夜色" aria-label="切换明暗主题">
+          <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="atelier-main">
+    <!-- 全局检索浮层 -->
+    <section id="search-view" class="search-drawer hidden" aria-live="polite">
+      <div class="chapter-header">
+        <div>
+          <p class="eyebrow">INSTANT SEARCH</p>
+          <h2 class="section-title">画册检索结果 <span id="search-count" class="title-count"></span></h2>
+        </div>
+        <button id="btn-exit-search" class="silk-btn" type="button">返回画册</button>
+      </div>
+      <div id="search-grid" class="atelier-grid"></div>
+    </section>
+
+    <!-- ===================== CHAPTER 1: 英雄展台 & 互动配装与测伤模拟器 ===================== -->
+    <section id="view-heroes" class="chapter-view active">
+      <!-- 顶部主展台 -->
+      <article class="hero-atelier-stage">
+        <div class="stage-visual">
+          <div class="stage-halo" aria-hidden="true"></div>
+          <div class="stage-ring" aria-hidden="true"></div>
+          <img id="hero-portrait" class="stage-portrait" src="" alt="">
+        </div>
+
+        <div class="stage-info">
+          <div class="stage-kicker">
+            <span id="hero-role-tag" class="role-silk"></span>
+            <span id="hero-subrole" class="subrole-text"></span>
+            <span id="hero-badge" class="badge-foil hidden"></span>
+          </div>
+          <h1 id="hero-name" class="stage-name"></h1>
+          <div class="stage-difficulty">
+            <span class="diff-label">上手难度</span>
+            <span id="hero-stars" class="star-row" aria-label="难度星级"></span>
+          </div>
+          <p id="hero-summary" class="stage-summary"></p>
+
+          <!-- 技能手札 -->
+          <div class="skill-ribbon-wrap">
+            <div class="mini-label">技能手札 <span class="mini-note">点选查看详情 · 玫瑰金标为优先主升</span></div>
+            <div id="hero-skill-pills" class="skill-ribbon"></div>
+            <div id="hero-skill-detail" class="skill-note-card"></div>
+          </div>
+
+          <!-- 给大宝的温柔实战笔记 -->
+          <div class="whisper-box">
+            <div class="mini-label">给大宝的实战悄悄话</div>
+            <ul id="hero-play-tips" class="whisper-list"></ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- 核心升级：互动配装、实战木桩测伤 & 多方案对比模拟器 -->
+      <section id="sim-workbench" class="sim-workbench" aria-label="实时属性与配装模拟器">
+        <div class="sim-top-bar">
+          <div>
+            <p class="eyebrow">LIVE BUILD, DPS &amp; COMPARE SIMULATOR</p>
+            <h2 class="section-title">实时配装与属性模拟器 <span id="sim-hero-tag" class="title-count"></span></h2>
+          </div>
+
+          <div class="sim-controls">
+            <div class="level-control">
+              <span class="lv-label">英雄等级 <strong id="sim-level-val">Lv.15</strong></span>
+              <input id="sim-level-slider" type="range" min="1" max="30" value="15" aria-label="切换英雄等级">
+              <div class="lv-quick">
+                <button class="lv-chip" type="button" data-set-lv="1">1级</button>
+                <button class="lv-chip" type="button" data-set-lv="8">8级</button>
+                <button class="lv-chip active" type="button" data-set-lv="15">15级</button>
+                <button class="lv-chip" type="button" data-set-lv="20">20级</button>
+              </div>
+            </div>
+            <div class="sim-btn-row">
+              <button id="btn-sim-apply-rec" class="silk-pill active" type="button">填入推荐</button>
+              <button id="btn-sim-save" class="silk-btn" type="button">保存当前方案</button>
+              <button id="btn-sim-clear" class="silk-btn" type="button">清空重配</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sim-layout">
+          <!-- 左列：自由配装槽 + 触发小秘书 + 已存方案库 -->
+          <div class="sim-loadout-col">
+            <div class="sim-panel">
+              <div class="shelf-head">
+                <h3>我的装备槽 <span id="sim-eq-count" class="count-accent">0 / 6</span></h3>
+                <button id="btn-open-eq-picker" class="mini-action-btn" type="button">+ 挑选装备</button>
+              </div>
+              <div id="sim-eq-slots" class="loadout-slots"></div>
+            </div>
+
+            <div class="sim-panel">
+              <div class="shelf-head">
+                <h3>我的功能卡槽 <span id="sim-fc-count" class="count-accent">0 张</span></h3>
+                <button id="btn-open-fc-picker" class="mini-action-btn" type="button">+ 挑选功能卡</button>
+              </div>
+              <div id="sim-fc-slots" class="loadout-slots loadout-slots-func"></div>
+            </div>
+
+            <div class="sim-panel" id="sim-synergy-panel">
+              <div class="shelf-head">
+                <h3>实时触发机制与选卡小秘书</h3>
+                <span>自动监测上限与隐藏联动</span>
+              </div>
+              <div id="sim-synergy-list" class="synergy-list"></div>
+            </div>
+
+            <!-- 多套方案保存与 A/B 对比库 -->
+            <div class="sim-panel" id="sim-saved-panel">
+              <div class="shelf-head">
+                <h3>已存方案与对比 <span id="sim-saved-count" class="count-accent">0 套</span></h3>
+                <button id="btn-cmp-rec" class="mini-action-btn" type="button">与推荐方案对比</button>
+              </div>
+              <div id="sim-saved-list" class="saved-list"></div>
+            </div>
+          </div>
+
+          <!-- 右列：19项完整属性实时面板 + 实战木桩测伤器 -->
+          <div class="sim-stats-col">
+            <div class="sim-panel sim-stats-panel">
+              <div class="shelf-head">
+                <h3>实时属性面板 <span id="sim-source-pill" class="source-pill"></span></h3>
+                <span>灰字为基础 · 玫瑰金为配装增量</span>
+              </div>
+
+              <!-- 三大直观实战指标 -->
+              <div id="sim-kpi-row" class="sim-kpi-row"></div>
+
+              <!-- 三组完整属性明细（含上限条与溢出预警） -->
+              <div id="sim-stat-groups" class="sim-stat-groups"></div>
+
+              <p id="sim-source-note" class="sim-source-note"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 实战木桩假人测伤器（穿透顺序与DPS实时演算） -->
+        <div id="sim-dummy-panel" class="sim-panel sim-dummy-panel">
+          <div class="dummy-head">
+            <div>
+              <h3>实战假人测伤器 <span class="source-pill">先算百分比穿透 → 再扣固定穿透</span></h3>
+              <p class="dummy-sub">切换不同目标护甲，一眼看穿「堆穿透 / 堆暴击 / 堆攻速 / 痛痛痛痛」到底谁打肉更快！</p>
+            </div>
+            <div class="dummy-presets" id="dummy-presets">
+              <button class="silk-pill active" type="button" data-dummy="squishy">脆皮 · 35防</button>
+              <button class="silk-pill" type="button" data-dummy="bruiser">战士 · 85防</button>
+              <button class="silk-pill" type="button" data-dummy="tank">坦克 · 160防</button>
+            </div>
+          </div>
+
+          <div class="dummy-slider-row">
+            <span class="lv-label">假人血量 <strong id="dummy-hp-val">750</strong></span>
+            <span class="lv-label">假人物/法防 <strong id="dummy-def-val">35 / 30</strong></span>
+            <input id="dummy-def-slider" type="range" min="0" max="260" step="5" value="35" aria-label="微调假人防御">
+          </div>
+
+          <div id="dummy-metrics" class="dummy-metrics"></div>
+          <div id="dummy-note" class="dummy-note"></div>
+        </div>
+
+        <!-- 方案 A/B 实时对比结果卡（点击「对比」后展开） -->
+        <div id="sim-compare-panel" class="sim-panel sim-compare-panel hidden">
+          <div class="shelf-head">
+            <h3 id="cmp-title">方案 A / B 实时差值对比</h3>
+            <button id="btn-close-cmp" class="mini-action-btn" type="button">关闭对比</button>
+          </div>
+          <div id="cmp-grid" class="cmp-grid"></div>
+        </div>
+      </section>
+
+      <!-- 官方推荐构筑三展架 -->
+      <section class="build-shelves" aria-label="推荐构筑">
+        <div class="shelf-card">
+          <div class="shelf-head">
+            <h3>推荐功能卡</h3>
+            <span>点图标看详情 / 试装</span>
+          </div>
+          <div id="rec-funcs" class="shelf-icons"></div>
+        </div>
+
+        <div class="shelf-card">
+          <div class="shelf-head">
+            <h3>推荐装备卡</h3>
+            <span>点图标看精确面板</span>
+          </div>
+          <div id="rec-equips" class="shelf-icons"></div>
+        </div>
+
+        <div class="shelf-card">
+          <div class="shelf-head">
+            <h3>推荐超燃技</h3>
+            <span>局外三选一</span>
+          </div>
+          <div id="rec-skills" class="shelf-icons shelf-icons-round"></div>
+        </div>
+      </section>
+
+      <!-- 英雄画册目录（20位官方透明3D立绘） -->
+      <section class="gallery-section">
+        <div class="chapter-header">
+          <div>
+            <p class="eyebrow">HEROES COLLECTION · 20 HEROES</p>
+            <h2 class="section-title">选择英雄切换展台与模拟器 <span id="hero-total-count" class="title-count"></span></h2>
+          </div>
+          <div class="silk-filters" id="hero-role-filters">
+            <button class="silk-pill active" data-role="全部">全部</button>
+            <button class="silk-pill" data-role="射手">射手</button>
+            <button class="silk-pill" data-role="法师">法师</button>
+            <button class="silk-pill" data-role="刺客">刺客</button>
+            <button class="silk-pill" data-role="战士">战士</button>
+            <button class="silk-pill" data-role="坦克">坦克</button>
+            <button class="silk-pill" data-role="辅助">辅助</button>
+          </div>
+        </div>
+        <div id="hero-gallery" class="hero-gallery-grid"></div>
+      </section>
+    </section>
+
+    <!-- ===================== CHAPTER 2: 全量装备工坊（74件） ===================== -->
+    <section id="view-equip" class="chapter-view">
+      <div class="chapter-header">
+        <div>
+          <p class="eyebrow">EQUIPMENT ATELIER · LIVE VERIFIED</p>
+          <h2 class="section-title">全量装备工坊 <span id="equip-count-label" class="title-count"></span></h2>
+        </div>
+        <div class="silk-filters" id="equip-cat-filters">
+          <button class="silk-pill active" data-cat="全部">全部 74</button>
+          <button class="silk-pill" data-cat="物理">物理 26</button>
+          <button class="silk-pill" data-cat="法术">法术 22</button>
+          <button class="silk-pill" data-cat="防御">防御 26</button>
+        </div>
+      </div>
+
+      <div class="atelier-grid" id="equip-grid"></div>
+    </section>
+
+    <!-- ===================== CHAPTER 3: 功能卡（169）与超燃技（10） ===================== -->
+    <section id="view-cards" class="chapter-view">
+      <div class="chapter-header">
+        <div>
+          <p class="eyebrow">ARCANA CARDS &amp; HYPER SKILLS</p>
+          <h2 class="section-title">功能卡与超燃技 <span id="func-count-label" class="title-count"></span></h2>
+        </div>
+        <div class="silk-filters" id="func-tier-filters">
+          <button class="silk-pill active" data-tier="至臻">至臻彩卡 61</button>
+          <button class="silk-pill" data-tier="高级">高级紫卡 60</button>
+          <button class="silk-pill" data-tier="中级">中级蓝卡 48</button>
+          <button class="silk-pill" data-tier="超燃技">超燃技 10</button>
+        </div>
+      </div>
+
+      <div class="atelier-grid" id="func-grid"></div>
+    </section>
+
+    <!-- ===================== CHAPTER 4: 大宝上分课堂 & 选卡百科 ===================== -->
+    <section id="view-guide" class="chapter-view">
+      <div class="chapter-header">
+        <div>
+          <p class="eyebrow">DABAO RANK-UP ACADEMY &amp; CODEX</p>
+          <h2 class="section-title">大宝上分课堂与选卡百科</h2>
+        </div>
+        <div class="silk-filters" id="guide-section-filters">
+          <button class="silk-pill active" data-gsec="all">全部内容</button>
+          <button class="silk-pill" data-gsec="coaching">上分心法</button>
+          <button class="silk-pill" data-gsec="mantras">口诀与避坑</button>
+          <button class="silk-pill" data-gsec="rules">公式与克制</button>
+          <button class="silk-pill" data-gsec="special">特殊卡深解</button>
+        </div>
+      </div>
+
+      <!-- 0. 大宝 5 大上分核心心法（运营 / 拉扯 / 神符毒圈 / 选卡金字塔 / 超燃技） -->
+      <div class="codex-block" data-guide-group="coaching">
+        <div class="codex-subhead">
+          <h3>一、快速提高水平的 5 大核心意识</h3>
+          <span>搞懂运营、跳跃拉扯、神符毒圈与选卡节奏，胜率肉眼可见上涨</span>
+        </div>
+        <div id="guide-pillars-grid" class="pillars-grid"></div>
+      </div>
+
+      <!-- 1. 进场前 10 秒角色口诀 + 新手 8 大隐形坑 -->
+      <div class="codex-block" data-guide-group="mantras">
+        <div class="codex-subhead">
+          <h3>二、进场前 10 秒角色口诀</h3>
+          <span>进游戏前按玩的定位扫一眼，每类只需记住 3 句人话</span>
+        </div>
+        <div id="guide-mantras-grid" class="rules-grid"></div>
+      </div>
+
+      <div class="codex-block" data-guide-group="mantras">
+        <div class="codex-subhead">
+          <h3>三、新手最容易踩的 8 个隐形大坑</h3>
+          <span>避开这 8 个习惯，少走一半弯路</span>
+        </div>
+        <div id="guide-pitfalls-grid" class="pitfalls-grid"></div>
+      </div>
+
+      <!-- 2. 核心公式与属性上限 -->
+      <div class="codex-block" data-guide-group="rules">
+        <div class="codex-subhead">
+          <h3>四、属性上限与底层计算规则</h3>
+          <span>看懂这 4 条，选卡永远不白堆、不溢出</span>
+        </div>
+        <div id="guide-rules-grid" class="rules-grid"></div>
+      </div>
+
+      <!-- 3. 对局克制出装速查 -->
+      <div class="codex-block" data-guide-group="rules">
+        <div class="codex-subhead">
+          <h3>五、看对面阵容怎么反制选装</h3>
+          <span>点击任意推荐卡可直接看面板或试装</span>
+        </div>
+        <div id="guide-counter-grid" class="counter-grid"></div>
+      </div>
+
+      <!-- 4. 特殊机制卡白话深解 -->
+      <div class="codex-block" data-guide-group="special">
+        <div class="codex-subhead">
+          <h3>六、特殊机制卡白话深解 <span id="guide-special-count" class="title-count"></span></h3>
+          <span>人话翻译 + 隐藏神配合 + 避坑提醒</span>
+        </div>
+        <div id="guide-special-grid" class="special-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 居中玫瑰金丝绒详情弹窗 -->
+  <div id="card-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-velvet">
+      <button id="btn-close-modal" class="modal-close" type="button" aria-label="关闭弹窗">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 配装选择器弹窗 -->
+  <div id="picker-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="picker-title">
+    <div class="modal-velvet modal-picker">
+      <button id="btn-close-picker" class="modal-close" type="button" aria-label="关闭选择器">×</button>
+      <div class="picker-head">
+        <div>
+          <p class="eyebrow" id="picker-eyebrow">BUILD PICKER</p>
+          <h3 class="md-title" id="picker-title">挑选装备加入模拟器</h3>
+        </div>
+        <div id="picker-filters" class="silk-filters"></div>
+      </div>
+      <div class="picker-search-row">
+        <input id="picker-search" type="search" placeholder="输入关键词快速筛选（如：吸血、护盾、暴击、冷却、鸡肋）..." autocomplete="off">
+      </div>
+      <div id="picker-grid" class="picker-grid"></div>
+    </div>
+  </div>
+
+  <!-- 轻盈玫瑰金操作提示条 -->
+  <div id="sim-toast" class="sim-toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="js/arena-data.js?v=8.0"></script>
+  <script src="js/app.js?v=8.0"></script>
+</body>
+</html>
